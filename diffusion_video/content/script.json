@@ -1,0 +1,66 @@
+{
+  "title": "扩散模型：从一团噪声到一张图片",
+  "fps": 30,
+  "width": 1280,
+  "height": 720,
+  "speech_rate_cps": 4.3,
+  "scene_gap_seconds": 0.45,
+  "outro_tail_seconds": 1.5,
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "intro",
+      "label": "扩散模型",
+      "text": "你有没有想过，AI是怎么把一团噪声，变成一张清晰图片的？今天，我们用75秒看懂扩散模型。"
+    },
+    {
+      "id": "forward",
+      "type": "forward_diffusion",
+      "label": "前向扩散：加噪声",
+      "text": "训练时，扩散模型先反着学：把一张清晰的照片，一步步加入噪声，直到它彻底变成雪花点，这叫前向扩散。"
+    },
+    {
+      "id": "learn_denoise",
+      "type": "learn_denoise",
+      "label": "反向去噪：神经网络猜测噪声",
+      "text": "神经网络要学会的，是相反的本事：看着带噪声的图片，一步步猜出该去掉多少噪声，这叫反向去噪。"
+    },
+    {
+      "id": "sample_start",
+      "type": "pure_noise",
+      "label": "开始生成：一团随机噪声",
+      "text": "生成新图片时，AI从一团完全随机的噪声出发，把它当成加了无数次噪声的照片。"
+    },
+    {
+      "id": "denoise_loop",
+      "type": "denoise_progress",
+      "label": "一步步去噪",
+      "text": "然后一步一步去噪：每一步预测噪声、减去一点噪声，图像就从模糊慢慢变得清晰。",
+      "t_start": 0.04,
+      "t_end": 0.55
+    },
+    {
+      "id": "many_steps",
+      "type": "denoise_progress",
+      "label": "重复上千次",
+      "text": "这个过程通常要重复几十甚至上千次，轮廓、色彩、细节也一点点浮现出来。",
+      "t_start": 0.55,
+      "t_end": 0.92,
+      "fast": true
+    },
+    {
+      "id": "result",
+      "type": "reveal_result",
+      "label": "完成",
+      "text": "最终，一团毫无意义的噪声，就变成了一张全新又清晰的图片。",
+      "t_start": 0.92,
+      "t_end": 1.0
+    },
+    {
+      "id": "outro",
+      "type": "outro",
+      "label": "扩散模型",
+      "text": "这就是扩散模型：先学会怎么毁掉图片，再靠这份经验，把噪声一步步复原成图像。"
+    }
+  ]
+}
